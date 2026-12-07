@@ -192,6 +192,10 @@ EOF
       # other tags (such as variables) are more strict.
       content = content_tags(type, current_ctag_regex)
 
+      # Comment, set-delimiter and triple-brace tags scan up to their closing
+      # tag; when it is missing there is no content at all.
+      error "Unclosed tag" if content.nil?
+
       # We found {{ but we can't figure out what's going on inside.
       error "Illegal content in tag" if content.empty?
 

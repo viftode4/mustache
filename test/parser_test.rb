@@ -95,6 +95,18 @@ EOF
     assert_equal expected, tokens
   end
 
+  def test_unclosed_comment_raises_syntax_error
+    assert_raises Mustache::Parser::SyntaxError do
+      Mustache::Parser.new.compile("{{! never closed")
+    end
+  end
+
+  def test_unclosed_set_delimiter_raises_syntax_error
+    assert_raises Mustache::Parser::SyntaxError do
+      Mustache::Parser.new.compile("{{=<% %>")
+    end
+  end
+
   def test_unclosed_section
     lexer = Mustache::Parser.new
     exception = assert_raises Mustache::Parser::SyntaxError do
